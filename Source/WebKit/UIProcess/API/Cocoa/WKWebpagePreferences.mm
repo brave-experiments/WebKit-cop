@@ -218,7 +218,7 @@ WK_OBJECT_DISABLE_DISABLE_KVC_IVAR_ACCESS;
     for (NSString *identifier in identifiers)
         exceptions.add(identifier);
 
-    auto defaultEnablement = enabled ? WebCore::ContentExtensionDefaultEnablement::Enabled : WebCore::ContentExtensionDefaultEnablement::Disabled;
+    auto defaultEnablement = WebCore::ContentExtensionDefaultEnablement::Enabled;  //auto defaultEnablement = enabled ? WebCore::ContentExtensionDefaultEnablement::Enabled : WebCore::ContentExtensionDefaultEnablement::Disabled;  // WebKit patch (#dnrf_1)
     protectedWebsitePolicies(self)->setContentExtensionEnablement({ defaultEnablement, WTFMove(exceptions) });
 }
 
