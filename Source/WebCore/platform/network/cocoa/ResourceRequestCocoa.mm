@@ -75,7 +75,8 @@ ResourceRequest::ResourceRequest(ResourceRequestPlatformData&& platformData, con
         setWasSchemeOptimisticallyUpgraded(platformData.m_wasSchemeOptimisticallyUpgraded);
     }
 
-    setCachePartition(cachePartition);
+    // setCachePartition(cachePartition);
+    UNUSED_PARAM(cachePartition);
     setHiddenFromInspector(hiddenFromInspector);
 }
 
