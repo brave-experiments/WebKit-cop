@@ -81,7 +81,9 @@ public:
     ResourceRequest(ResourceRequestBase&& base, String&& cachePartition, bool hiddenFromInspector)
         : ResourceRequestBase(WTFMove(base))
     {
-        m_cachePartition = WTFMove(cachePartition);
+        // m_cachePartition = WTFMove(cachePartition);
+        m_cachePartition = String { emptyString() };
+        UNUSED_PARAM(cachePartition);
         m_hiddenFromInspector = hiddenFromInspector;
     }
 

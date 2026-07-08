@@ -684,13 +684,14 @@ JSC::JSGlobalObject* ScriptExecutionContext::globalObject() const
 
 String ScriptExecutionContext::domainForCachePartition() const
 {
-    if (!m_domainForCachePartition.isNull())
-        return m_domainForCachePartition;
+    return String { emptyString() };
+    // if (!m_domainForCachePartition.isNull())
+    //     return m_domainForCachePartition;
 
-    if (m_storageBlockingPolicy != StorageBlockingPolicy::BlockThirdParty)
-        return emptyString();
+    // if (m_storageBlockingPolicy != StorageBlockingPolicy::BlockThirdParty)
+    //     return emptyString();
 
-    return protectedTopOrigin()->domainForCachePartition();
+    // return protectedTopOrigin()->domainForCachePartition();
 }
 
 bool ScriptExecutionContext::allowsMediaDevices() const

@@ -482,13 +482,14 @@ void SecurityOrigin::grantStorageAccessFromFileURLsQuirk()
 
 String SecurityOrigin::domainForCachePartition() const
 {
-    if (isHTTPFamily())
-        return host();
-
-    if (LegacySchemeRegistry::shouldPartitionCacheForURLScheme(m_data.protocol()))
-        return host();
-
     return emptyString();
+    // if (isHTTPFamily())
+    //     return host();
+
+    // if (LegacySchemeRegistry::shouldPartitionCacheForURLScheme(m_data.protocol()))
+    //     return host();
+
+    // return emptyString();
 }
 
 void SecurityOrigin::setEnforcesFilePathSeparation()
