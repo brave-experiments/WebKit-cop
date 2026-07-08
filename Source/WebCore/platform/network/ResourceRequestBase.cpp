@@ -866,23 +866,27 @@ unsigned initializeMaximumHTTPConnectionCountPerHost()
 
 void ResourceRequestBase::setCachePartition(const String& cachePartition)
 {
-#if ENABLE(CACHE_PARTITIONING)
-    ASSERT(!cachePartition.isNull());
-    ASSERT(cachePartition == partitionName(cachePartition));
-    m_cachePartition = cachePartition;
-#else
     UNUSED_PARAM(cachePartition);
-#endif
+    m_cachePartition = String { emptyString() };
+// #if ENABLE(CACHE_PARTITIONING)
+//     ASSERT(!cachePartition.isNull());
+//     ASSERT(cachePartition == partitionName(cachePartition));
+//     m_cachePartition = cachePartition;
+// #else
+//     UNUSED_PARAM(cachePartition);
+// #endif
 }
 
 String ResourceRequestBase::partitionName(const String& domain)
 {
-    if (domain.isNull())
-        return emptyString();
-    auto highLevel = PublicSuffixStore::singleton().topPrivatelyControlledDomain(domain);
-    if (highLevel.isNull())
-        return emptyString();
-    return highLevel;
+    return String { emptyString() };
+    UNUSED_PARAM(domain);
+    // if (domain.isNull())
+    //     return emptyString();
+    // auto highLevel = PublicSuffixStore::singleton().topPrivatelyControlledDomain(domain);
+    // if (highLevel.isNull())
+    //     return emptyString();
+    // return highLevel;
 }
 
 bool ResourceRequestBase::isThirdParty() const

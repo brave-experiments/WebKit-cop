@@ -54,7 +54,7 @@ Ref<StorageArea> StorageNamespaceProvider::localStorageArea(Document& document)
 
     RefPtr<StorageNamespace> storageNamespace;
     if (document.canAccessResource(ScriptExecutionContext::ResourceType::LocalStorage) == ScriptExecutionContext::HasResourceAccess::DefaultForThirdParty)
-        storageNamespace = transientLocalStorageNamespace(document.protectedTopOrigin().get(), document.protectedPage()->sessionID());
+        storageNamespace = localStorageNamespace(document.protectedPage()->sessionID());  // WebKit patch (#dsp_1)
     else
         storageNamespace = localStorageNamespace(document.protectedPage()->sessionID());
 
@@ -67,7 +67,7 @@ Ref<StorageArea> StorageNamespaceProvider::sessionStorageArea(Document& document
     // so the Document had better still actually have a Page.
     ASSERT(document.page());
 
-    return sessionStorageNamespace(document.protectedTopOrigin().get(), *document.protectedPage())->storageArea(document.protectedSecurityOrigin().get());
+    return sessionStorageNamespace(document.protectedSecurityOrigin().get(), *document.protectedPage())->storageArea(document.protectedSecurityOrigin().get());  // WebKit patch (#dsp_2)
 }
 
 StorageNamespace& StorageNamespaceProvider::localStorageNamespace(PAL::SessionID sessionID)

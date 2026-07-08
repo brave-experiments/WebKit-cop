@@ -240,9 +240,16 @@ public:
     WEBCORE_EXPORT void setPriority(ResourceLoadPriority);
 
     WEBCORE_EXPORT static String partitionName(const String& domain);
-    const String& cachePartition() const { return m_cachePartition; }
+    const String& cachePartition() const {
+        return emptyString();
+        // return m_cachePartition;
+    }
     WEBCORE_EXPORT void setCachePartition(const String&);
-    void setDomainForCachePartition(const String& domain) { setCachePartition(partitionName(domain)); }
+    void setDomainForCachePartition(const String& domain) {
+        UNUSED_PARAM(domain);
+        setCachePartition(emptyString());
+        // setCachePartition(partitionName(domain));
+    }
 
     WEBCORE_EXPORT bool isConditional() const;
     WEBCORE_EXPORT void makeUnconditional();
